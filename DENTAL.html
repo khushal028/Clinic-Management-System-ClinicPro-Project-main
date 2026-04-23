@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PramukhDental - Dental Department</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+background:#f4f8fc;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#2e7d32;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+}
+
+.nav-links a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+}
+
+.nav-links button{
+margin-left:10px;
+}
+
+/* ALERT BUTTON */
+
+.alert-btn{
+background:#ff5252;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+#alertBadge{
+background:white;
+color:red;
+padding:2px 6px;
+border-radius:50%;
+font-size:12px;
+margin-left:4px;
+}
+
+/* PREDICT BUTTON */
+
+.predict-btn{
+background:#1565c0;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* SECTION */
+
+.section{
+padding:50px;
+text-align:center;
+}
+
+.facilities-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:1100px;
+margin:auto;
+}
+
+.facility-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.book-btn{
+background:#2e7d32;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:25px;
+border-radius:10px;
+width:320px;
+text-align:center;
+}
+
+.popup-content input,
+.popup-content select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+/* SEARCH */
+
+.search-box{
+width:300px;
+padding:10px;
+margin:20px;
+border:1px solid #ccc;
+}
+
+/* TABLE */
+
+table{
+width:90%;
+margin:auto;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#2e7d32;
+color:white;
+}
+
+.action-btn{
+padding:5px 10px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+.edit-btn{
+background:orange;
+color:white;
+}
+
+.delete-btn{
+background:red;
+color:white;
+}
+
+.export-btn{
+background:#1565c0;
+color:white;
+border:none;
+padding:10px 15px;
+margin:10px;
+cursor:pointer;
+}
+
+.clear-btn{
+background:#b71c1c;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">🦷 PramukhDental</div>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+<a href="DENTAL.html">Dental</a>
+<a href="dashboard.html">Dashboard</a>
+
+<button onclick="showAlerts()" class="alert-btn">
+🔔 Alerts <span id="alertBadge">0</span>
+</button>
+
+<button onclick="showPrediction()" class="predict-btn">
+📊 AI Prediction
+</button>
+
+</div>
+
+</div>
+
+<section class="section">
+
+<h2>🦷 Dental Facilities</h2>
+
+<div class="facilities-grid">
+
+<div class="facility-card">
+<h3>Dental Consultation</h3>
+<p>Complete oral checkup</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Teeth Cleaning</h3>
+<p>Professional scaling</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Root Canal</h3>
+<p>Infected tooth treatment</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Teeth Whitening</h3>
+<p>Cosmetic smile treatment</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Orthodontic Treatment</h3>
+<p>Braces and alignment</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Tooth Extraction</h3>
+<p>Safe tooth removal</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Dental Implants</h3>
+<p>Permanent solution for missing teeth</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+<div class="facility-card">
+<h3>Kids Dentistry</h3>
+<p>Special dental care for children</p>
+<button class="book-btn" onclick="openForm()">Book Appointment</button>
+</div>
+
+</div>
+</section>
+
+<!-- POPUP FORM -->
+
+<div class="popup" id="popup">
+<div class="popup-content">
+
+<h3>Book Appointment</h3>
+
+<form id="form">
+
+<input type="text" id="name" placeholder="Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<select id="treatment">
+<option>Dental Consultation</option>
+<option>Teeth Cleaning</option>
+<option>Root Canal</option>
+<option>Teeth Whitening</option>
+<option>Orthodontic</option>
+<option>Tooth Extraction</option>
+<option>Dental Implants</option>
+<option>Kids Dentistry</option>
+</select>
+
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+
+<select id="status">
+<option value="Pending">Pending</option>
+<option value="Completed">Completed</option>
+</select>
+
+<button class="book-btn">Submit</button>
+
+</form>
+
+<br>
+<button onclick="closeForm()">Close</button>
+
+</div>
+</div>
+
+<center>
+
+<input type="text" class="search-box" id="searchInput" placeholder="Search Patient">
+
+<br>
+
+<button class="export-btn" onclick="exportCSV()">Export CSV</button>
+<button class="clear-btn" onclick="clearAll()">Clear All</button>
+
+</center>
+
+<table id="appointmentTable">
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Treatment</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+<script>
+
+let appointments =
+JSON.parse(localStorage.getItem("appointments")) || []
+
+const tableBody =
+document.querySelector("#appointmentTable tbody")
+
+function saveData(){
+localStorage.setItem("appointments",JSON.stringify(appointments))
+}
+
+function updateAlertBadge(){
+
+let today=new Date().toISOString().split("T")[0]
+
+let count=appointments.filter(a=>a.date===today).length
+
+let badge=document.getElementById("alertBadge")
+
+if(badge) badge.innerText=count
+
+}
+
+function renderTable(){
+
+tableBody.innerHTML=""
+
+appointments.forEach((appt,index)=>{
+
+let row=`
+
+<tr>
+
+<td>${appt.name}</td>
+<td>${appt.email}</td>
+<td>${appt.phone}</td>
+<td>${appt.treatment}</td>
+<td>${appt.date}</td>
+<td>${appt.time}</td>
+<td>${appt.status}</td>
+
+<td>
+
+<button class="action-btn edit-btn"
+onclick="editAppointment(${index})">Edit</button>
+
+<button class="action-btn delete-btn"
+onclick="deleteAppointment(${index})">Delete</button>
+
+</td>
+
+</tr>
+
+`
+
+tableBody.innerHTML+=row
+
+})
+
+updateAlertBadge()
+
+}
+
+renderTable()
+
+function openForm(){
+document.getElementById("popup").style.display="flex"
+}
+
+function closeForm(){
+document.getElementById("popup").style.display="none"
+}
+
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Get the values using the specific IDs of the input elements
+    let nameValue = document.getElementById("name").value;
+    let emailValue = document.getElementById("email").value;
+    let phoneValue = document.getElementById("phone").value;
+    let treatmentValue = document.getElementById("treatment").value;
+    let dateValue = document.getElementById("date").value;
+    let timeValue = document.getElementById("time").value;
+    let statusValue = document.getElementById("status").value;
+
+    // Push the new object into the array
+    appointments.push({
+        name: nameValue,
+        email: emailValue,
+        phone: phoneValue,
+        treatment: treatmentValue,
+        date: dateValue,
+        time: timeValue,
+        status: statusValue
+    });
+
+    saveData();
+    renderTable();
+    closeForm();
+    this.reset();
+});
+
+function deleteAppointment(index){
+
+appointments.splice(index,1)
+saveData()
+renderTable()
+
+}
+
+function editAppointment(index){
+
+let appt=appointments[index]
+
+name.value=appt.name
+email.value=appt.email
+phone.value=appt.phone
+treatment.value=appt.treatment
+date.value=appt.date
+time.value=appt.time
+status.value=appt.status
+
+appointments.splice(index,1)
+
+openForm()
+saveData()
+renderTable()
+
+}
+
+/* ALERT SYSTEM */
+
+function showAlerts(){
+
+let today=new Date().toISOString().split("T")[0]
+
+let todayCount=appointments.filter(a=>a.date===today).length
+
+let pending=appointments.filter(a=>a.status==="Pending").length
+
+let msg="🔔 Clinic Alerts\n\n"
+
+if(todayCount>5)
+msg+="⚠ Heavy appointment load today\n"
+
+if(pending>3)
+msg+="⚠ Many pending treatments\n"
+
+if(todayCount===0)
+msg+="ℹ No appointments today\n"
+
+alert(msg)
+
+}
+
+/* AI PREDICTION */
+
+function showPrediction(){
+
+let avg=appointments.length/7
+
+let predicted=Math.round(avg+2)
+
+alert(
+"📊 AI Patient Prediction\n\n"+
+"Average daily patients: "+Math.round(avg)+
+"\nPredicted tomorrow patients: "+predicted
+)
+
+}
+
+/* SEARCH */
+
+searchInput.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase()
+
+document.querySelectorAll("#appointmentTable tbody tr")
+.forEach(row=>{
+
+row.style.display=row.innerText.toLowerCase()
+.includes(value) ? "" : "none"
+
+})
+
+})
+
+/* EXPORT CSV */
+
+function exportCSV(){
+
+let csv="Name,Email,Phone,Treatment,Date,Time,Status\n"
+
+appointments.forEach(a=>{
+csv+=`${a.name},${a.email},${a.phone},${a.treatment},${a.date},${a.time},${a.status}\n`
+})
+
+let blob=new Blob([csv],{type:"text/csv"})
+let url=URL.createObjectURL(blob)
+
+let a=document.createElement("a")
+a.href=url
+a.download="appointments.csv"
+a.click()
+
+}
+
+/* CLEAR ALL */
+
+function clearAll(){
+
+if(confirm("Delete all appointments?")){
+appointments=[]
+saveData()
+renderTable()
+}
+
+}
+
+</script>
+
+</body>
+</html>

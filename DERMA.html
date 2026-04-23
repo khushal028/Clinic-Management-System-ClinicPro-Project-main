@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramukh - Derma</title>
+    <style>
+      body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f8fc;
+    margin: 0;
+    padding: 0;
+}
+
+/* Section spacing */
+.section {
+    padding: 50px 20px;          /* reduced from 60 */
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.section h2 {
+    font-size: 2.4em;
+    color: #2c3e50;
+    margin: 0 0 28px 0;         /* better gap */
+}
+
+/* Container for all cards */
+.facility-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* spacing between cards */
+    justify-content: center;
+    padding: 20px;
+    background-color: #f5f7fa;
+}
+
+/* Individual card */
+.facility-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 250px; /* fixed width for uniformity */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect */
+.facility-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Title style */
+.facility-title {
+    font-size: 1.25em;
+    font-weight: 600;
+    color: #0d47a1;
+    margin-bottom: 8px;
+}
+
+/* Description style */
+.facility-desc {
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .facility-card {
+        width: 100%;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <section class="section" id="dental-department">
+  <h2>🦷 Pramukh – Dental Department Facilities</h2>
+  <div class="facilities-grid">
+
+    <div class="facility-card">
+      <div class="facility-icon"><i class="fas fa-tooth"></i></div>
+      <div class="facility-title">Dental Consultation</div>
+      <div class="facility-desc"> Personalized care for tooth pain, cavities, gum disease, and oral hygiene issues.</div>
+    </div>
+
+  <div class="facility-container">
+    <div class="facility-card">
+        <div class="facility-title">Teeth Cleaning & Polishing</div>
+        <div class="facility-desc">
+            Professional cleaning to remove plaque, tartar, and stains for healthy teeth.
+        </div>
+    </div>
+
+    <div class="facility-card">
+        <div class="facility-title">Root Canal Treatment</div>
+        <div class="facility-desc">
+            Advanced and painless root canal procedures to save damaged teeth.
+        </div>
+    </div>
+
+    <div class="facility-card">
+        <div class="facility-title">Tooth Extraction</div>
+        <div class="facility-desc">
+            Safe and painless removal of damaged and wisdom teeth.
+        </div>
+    </div>
+
+    <div class="facility-card">
+        <div class="facility-title">Braces & Alignment</div>
+        <div class="facility-desc">
+            Orthodontic treatments to align teeth and improve smile.
+        </div>
+    </div>
+
+    <div class="facility-card">
+        <div class="facility-title">Dental X-Ray & Diagnosis</div>
+        <div class="facility-desc">
+            Digital X-ray services for accurate diagnosis of dental problems.
+        </div>
+    </div>
+</div>
+
+</div>
+  </div>
+</section>
+
+</body>
+</html>

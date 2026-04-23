@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PramukhDental Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  margin:0;
+  background:#f4f7fb;
+}
+
+/* HEADER */
+.header{
+  background:#0d6efd;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.header h2{
+  margin:0;
+}
+
+.nav a, .nav button{
+  color:white;
+  margin-left:10px;
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:5px;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.alert-btn{
+  background:#ff5252;
+}
+
+.predict-btn{
+  background:#1565c0;
+}
+
+/* DASHBOARD GRID */
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform: translateY(-3px);
+}
+
+.card h3{
+  margin-top:0;
+  font-size:1.1rem;
+  color:#333;
+}
+
+/* STAT NUMBERS */
+.stat{
+  font-size:2rem;
+  font-weight:bold;
+  color:#0d6efd;
+  margin-top:10px;
+}
+
+/* ALERT CARD */
+.alert{
+  background:#fff3cd;
+  padding:10px;
+  border-radius:6px;
+  margin-top:5px;
+}
+
+/* CHART */
+.chart{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  height:140px;
+  margin-top:10px;
+}
+
+.bar{
+  flex:1;
+  border-radius:6px 6px 0 0;
+  text-align:center;
+  font-size:12px;
+  color:white;
+  transition:0.3s;
+}
+
+.bar:hover{
+  opacity:0.8;
+  transform: scale(1.05);
+}
+
+/* TREATMENT LIST */
+.treatment-item{
+  padding:6px 0;
+  font-size:0.95rem;
+  color:#333;
+}
+.treatment-item span{
+  font-weight:bold;
+  color:#0d6efd;
+  margin-left:6px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+<h2>🦷 PramukhDental Dashboard</h2>
+<div class="nav">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="DENTAL.html">Dental</a>
+  <a href="index.html">Home</a>
+
+  <!-- Alert & Prediction buttons like dental -->
+  <button class="alert-btn" onclick="showAlerts()">🔔 Alerts</button>
+  <button class="predict-btn" onclick="showPrediction()">📊 AI Prediction</button>
+</div>
+</div>
+
+<!-- DASHBOARD CARDS -->
+<div class="dashboard">
+
+  <div class="card">
+    <h3>Total Appointments</h3>
+    <div class="stat" id="totalAppointments">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Today Appointments</h3>
+    <div class="stat" id="todayAppointments">0</div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Weekly Chart</h3>
+    <div class="chart" id="weeklyChart"></div>
+  </div>
+
+  <div class="card">
+    <h3>🦷 Treatment Popularity</h3>
+    <div id="treatmentList"></div>
+  </div>
+
+</div>
+
+<script>
+let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+/* =========================
+TOTAL & TODAY
+========================= */
+document.getElementById("totalAppointments").innerText = appointments.length;
+
+let today = new Date().toISOString().split("T")[0];
+let todayCount = appointments.filter(a=>a.date===today).length;
+document.getElementById("todayAppointments").innerText = todayCount;
+
+/* =========================
+WEEKLY CHART
+========================= */
+let weekly = [0,0,0,0,0,0,0];
+appointments.forEach(a=>{
+  let d = new Date(a.date).getDay();
+  weekly[d]++;
+});
+
+let colors = ["#0d6efd","#198754","#ffc107","#dc3545","#6f42c1","#fd7e14","#20c997"];
+let chart = document.getElementById("weeklyChart");
+chart.innerHTML="";
+weekly.forEach((value,i)=>{
+  let bar=document.createElement("div");
+  bar.className="bar";
+  bar.style.height=(value*25)+"px";
+  bar.style.backgroundColor=colors[i];
+  bar.innerText=value;
+  chart.appendChild(bar);
+});
+
+/* =========================
+TREATMENT POPULARITY
+========================= */
+let treatments={};
+appointments.forEach(a=>{
+  if(!a.treatment) return;
+  if(!treatments[a.treatment]) treatments[a.treatment]=0;
+  treatments[a.treatment]++;
+});
+
+let treatmentList=document.getElementById("treatmentList");
+treatmentList.innerHTML="";
+for(let t in treatments){
+  let div=document.createElement("div");
+  div.className="treatment-item";
+  div.innerHTML="🦷 "+t+" : <span>"+treatments[t]+"</span>";
+  treatmentList.appendChild(div);
+}
+
+/* =========================
+ALERT & AI PREDICTION BUTTON FUNCTIONS
+========================= */
+function showAlerts(){
+  let todayCount = appointments.filter(a=>a.date===today).length;
+  let pending = appointments.filter(a=>a.status==="Pending").length;
+  let msg="🔔 Clinic Alerts\n\n";
+  if(todayCount>5) msg+="⚠ Heavy appointment load today\n";
+  if(pending>3) msg+="⚠ Many pending treatments\n";
+  if(todayCount===0) msg+="ℹ No appointments today\n";
+  alert(msg);
+}
+
+function showPrediction(){
+  let avg = appointments.length/7;
+  let predicted = Math.round(avg+2);
+  alert("📊 AI Patient Prediction\n\n"+
+        "Average daily patients: "+Math.round(avg)+
+        "\nPredicted tomorrow patients: "+predicted
+       );
+}
+</script>
+
+</body>
+</html>
